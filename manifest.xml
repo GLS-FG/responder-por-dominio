@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+  xsi:type="MailApp">
+  <Id>e7c3d677-5a48-41ab-848c-308e35d1f71b</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>GLS Forwarding Group</ProviderName>
+  <DefaultLocale>es-MX</DefaultLocale>
+  <DisplayName DefaultValue="Responder por dominio"/>
+  <Description DefaultValue="Deja en el borrador solo los destinatarios de los dominios elegidos."/>
+  <IconUrl DefaultValue="https://GLS-FG.github.io/responder-por-dominio/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://GLS-FG.github.io/responder-por-dominio/icon-128.png"/>
+  <SupportUrl DefaultValue="https://GLS-FG.github.io/responder-por-dominio/taskpane.html"/>
+  <Hosts><Host Name="Mailbox"/></Hosts>
+  <Requirements><Sets><Set Name="Mailbox" MinVersion="1.1"/></Sets></Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemEdit">
+      <DesktopSettings><SourceLocation DefaultValue="https://GLS-FG.github.io/responder-por-dominio/taskpane.html"/></DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadWriteItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Edit"/>
+  </Rule>
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Requirements><bt:Sets DefaultMinVersion="1.3"><bt:Set Name="Mailbox"/></bt:Sets></Requirements>
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="grpDominio">
+                <Label resid="nombre"/>
+                <Control xsi:type="Button" id="btnDominio">
+                  <Label resid="nombre"/>
+                  <Supertip><Title resid="nombre"/><Description resid="desc"/></Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="i16"/>
+                    <bt:Image size="32" resid="i32"/>
+                    <bt:Image size="80" resid="i80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane"><SourceLocation resid="panel"/></Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="i16" DefaultValue="https://GLS-FG.github.io/responder-por-dominio/icon-16.png"/>
+        <bt:Image id="i32" DefaultValue="https://GLS-FG.github.io/responder-por-dominio/icon-32.png"/>
+        <bt:Image id="i80" DefaultValue="https://GLS-FG.github.io/responder-por-dominio/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls><bt:Url id="panel" DefaultValue="https://GLS-FG.github.io/responder-por-dominio/taskpane.html"/></bt:Urls>
+      <bt:ShortStrings><bt:String id="nombre" DefaultValue="Por dominio"/></bt:ShortStrings>
+      <bt:LongStrings><bt:String id="desc" DefaultValue="Quita a los destinatarios de otros dominios."/></bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
